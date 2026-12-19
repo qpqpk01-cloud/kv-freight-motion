@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV — Freight Services</title>
+<link rel='preload' as='image' href='./frames/frame_0001.webp'>
+<style>
+@font-face{font-family:Anton;src:url('./fonts/anton.woff2') format('woff2');font-display:swap}
+@font-face{font-family:Archivo;src:url('./fonts/archivo.woff2') format('woff2');font-display:swap;font-weight:100 900}
+@font-face{font-family:Jet;src:url('./fonts/jet.woff2') format('woff2');font-display:swap}
+*{box-sizing:border-box;margin:0}
+:root{--u:min(100vw / 1440,100lvh / 960);--ph:0;color:#111;background:white;font:calc(var(--u)*1) Archivo,Arial,sans-serif}
+html,body{overflow-x:clip}
+.track{position:relative;background:white}
+nav,.links,.strip,.lead{display:flex;align-items:center}
+nav{position:absolute;inset:23rem 52rem auto;justify-content:space-between;z-index:5}
+b{font-size:30rem;letter-spacing:-.06em;font-weight:600}
+.links{gap:38rem}
+button{color:inherit;background:none;border:0;padding:0;cursor:pointer;text-transform:uppercase;font:500 10rem Archivo;letter-spacing:.1em}
+.pill{border:1px solid currentColor;border-radius:100px;padding:13rem 23rem}
+.pill:hover,button:hover{color:#2f63ff}
+.scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;background:linear-gradient(white var(--edge-px),#111 var(--edge-px))}
+canvas,.giant,.speed,.band,.strip,.services{position:absolute}
+canvas{inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.giant,h1,h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase}
+.giant{top:var(--edge-px);margin-top:-.8em;font-size:330rem;line-height:.8;white-space:nowrap;color:#e9e9e9;mix-blend-mode:darken}
+.speed{top:26rem;left:52rem;font:10.5rem Jet,monospace}
+.band{inset:var(--edge-px) 0 0;color:white;overflow:hidden;pointer-events:none}
+.strip{width:max-content;top:76rem;gap:120rem;align-items:stretch}
+.strip,.giant{will-change:transform;transform:translateX(100vw)}
+.lead{gap:64rem;align-items:flex-start}
+h1{font-size:64rem;line-height:.98;white-space:nowrap}
+h1 span{color:#2f63ff}
+.copy{width:250rem;font-size:12rem;color:#ffffff9e;line-height:1.55;padding-top:3rem}
+p+p{margin-top:1.25em}
+article{width:270rem;padding:0 30rem}
+article+article{border-left:1px solid #ffffff1f}
+svg{display:block;width:38rem;height:38rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
+h2{font-size:26rem;line-height:1.03;margin:22rem 0 13rem}
+article p{font-size:12.4rem;line-height:1.48}
+article :is(h2,p){background:linear-gradient(90deg,white calc(var(--s) - 34%),#2f63ff calc(var(--s) - 6%),transparent calc(var(--s) + 26%));background-clip:text;-webkit-background-clip:text;color:transparent}
+.services{pointer-events:auto;left:50%;bottom:calc(36rem + env(safe-area-inset-bottom, 0px));transform:translate(-50%,calc(24px * (1 - var(--ph))));white-space:nowrap}
+.speed,.services{opacity:var(--ph);transition:opacity .32s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.rec *{transition:none}
+dialog{margin:auto;border:0;padding:30px;width:min(90vw,380px);color:#111;font-size:16px}
+dialog::backdrop{background:#0005}
+dialog button{display:block;text-align:left;font-size:13px;padding:12px 0}
+dialog p{margin:18px 0;line-height:1.5}
+@media(max-width:767.98px),(orientation:portrait){
+:root{--u:min(100vw / 430,1.4px)}
+nav{inset:18px 5vw auto;white-space:nowrap}
+b{font-size:28px}.links{gap:clamp(12px,5vw,24px)}.follow{display:none}
+button{font-size:11px}.pill{padding:13px clamp(14px,5vw,24px)}
+.speed{top:20px;left:20px;font-size:12px;color:#111;background:#fff;padding:3px 5px;border-radius:4px}
+.giant{font-size:min(180rem,28svh)}
+.strip{top:min(44rem,5svh);gap:56rem;padding-left:22px}
+.lead,h1,.copy,article{max-width:calc(100vw - 44px)}
+.lead{flex-direction:column;gap:min(23rem,2.5svh)}
+h1{font-size:min(46rem,5svh)}
+.copy{width:300rem;font-size:clamp(13px,3.55vw,16px);color:#ffffffbf}
+article{width:280rem;padding:0 20rem}article p{font-size:clamp(13px,3.55vw,16px)}
+.services{bottom:calc(min(30px,3svh) + env(safe-area-inset-bottom, 0px))}
+dialog{border-radius:20px;padding:22px;max-height:88svh}
+dialog strong{display:block;font-size:22px;margin:12px 0}
+dialog button{min-height:44px;font-weight:600;letter-spacing:.06em}
+dialog>button{margin-left:auto;color:#204ed3}
+dialog div button{width:100%;border-top:1px solid #ddd}
+}
+@media(max-width:767.98px),(orientation:portrait){
+@media(max-height:700px),(min-aspect-ratio:3/4){
+.strip{top:2.5svh}.lead{gap:1.5svh}h1{font-size:min(9vw,4.6svh)}
+.copy,article p{font-size:clamp(11px,1.95svh,14px);line-height:1.32}
+.copy{width:min(360px,calc(100vw - 44px))}p+p{margin-top:.55em}
+.services{bottom:calc(1.5svh + env(safe-area-inset-bottom, 0px));padding-block:10px}
+svg{width:6svh;height:6svh}h2{font-size:4svh;margin:2svh 0}
+}
+}
+</style>
+<main class="track">
+<nav><b>KV</b><div class="links"><button id="menu">→ Menu</button><button class="follow">Follow</button><button class="pill" id="work">Work with us</button></div></nav>
+<section class="scene">
+<canvas role="img" aria-label="Reach-stacker loading a freight trailer"></canvas>
+<div class="giant" aria-hidden="true">OUR SERVICES</div>
+<div class="speed">00 KM/H</div>
+<div class="band">
+<div class="strip">
+<div class="lead"><h1>Everything your<br>freight needs.<br><span>Under one group.</span></h1>
+<div class="copy"><p>From air to sea, from customs clearance to the last mile, we bring decades of practice to every freight discipline.</p><p>One integrated network means one partner, one point of contact and full visibility from origin to destination.</p></div></div>
+</div>
+<button class="pill services">Our services</button>
+</div></section></main>
+<dialog><button onclick="this.parentNode.close()">× Close</button><div></div></dialog>
+<script>
+const data=[
+['Air<br>freight','Express, priority and deferred options across global lanes, booked and tracked end to end.','M4 23l14-6V6q2-6 4 0v11l14 6v4l-14-4v8l5 4v2l-7-2-7 2v-2l5-4v-8L4 27Z'],
+['Ocean<br>freight','FCL and LCL sailings on every major trade lane, with carrier choice based on cost and transit time.','M5 19l15-5 15 5-5 12M10 31 5 19M20 14v16M10 17V9h20v8M17 9V4h6v5M3 34q4 4 9 0 4 4 8 0 4 4 8 0 4 4 9 0'],
+['Customs<br>brokerage','Licensed in-house brokers for classification, duties and inspections, so goods clear first time.','M8 3h16l8 8v26H8ZM24 3v9h8M14 16h7M14 25l4 4 8-9'],
+['Warehousing<br>and 3PL','Bonded and general storage, pick and pack, and distribution that plugs straight into transport.','M3 35V14L20 5l17 9v21H3ZM10 35V17h20v18M10 22h20M10 27h20M10 32h20'],
+['Project<br>cargo','Oversized and heavy-lift moves, engineered, permitted and escorted from factory to foundation.','M17 2v6h6V2M20 8v3a4 4 0 1 1-4 4M6 25l14-6 14 6M6 25h28v12H6zM12 28v6M17 28v6M23 28v6M28 28v6']];
+const $=q=>document.querySelector(q),track=$('.track'),scene=$('.scene'),strip=$('.strip'),big=$('.giant'),canvas=$('canvas'),ctx=canvas.getContext('2d'),speed=$('.speed'),pill=$('.services'),dialog=$('dialog');
+for(const [title,desc,path] of data)strip.insertAdjacentHTML('beforeend','<article><svg aria-hidden="true" viewBox="0 0 40 40"><path d="'+path+'"/></svg><h2>'+title+'</h2><p>'+desc+'</p></article>');
+const cards=[...document.querySelectorAll('article')],clamp=(x,l=0,h=1)=>Math.max(l,Math.min(h,x)),A=2.4,rec=new URLSearchParams(location.search).get('rec')==='1';
+let w,h,B,sw,lw,lefts,end,cur=0,lastY=0,lastT=0,vel=0;
+const duration=97/24, maxTime=duration-1/48, frames=new Array(97);
+let dpr,left,topPx,width,height,lastDrawnIdx=-1,lastWidth=0,lastHeight=0;
+function ready(i){
+ const img=frames[i];
+ return img && img.complete && img.naturalWidth>0;
+}
+function seek(){
+ const idx=Math.round(clamp(cur/maxTime)*96);
+ let i=idx;
+ for(let distance=1;!ready(i);distance++){
+   if(distance>96)return;
+   i=ready(idx-distance)?idx-distance:idx+distance;
+ }
+ if(i===lastDrawnIdx && canvas.width===lastWidth && canvas.height===lastHeight)return;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ ctx.clearRect(0,0,w,h);
+ ctx.drawImage(frames[i],left,topPx,width,height);
+ lastDrawnIdx=i;lastWidth=canvas.width;lastHeight=canvas.height;
+}
+function loadFrame(i,done){
+ const img=frames[i]=new Image();
+ if(i===0)img.fetchPriority='high';
+ img.onload=()=>{seek();done()};
+ img.onerror=done;
+ img.src='./frames/frame_'+String(i+1).padStart(4,'0')+'.webp';
+}
+function preload(){
+ const order=new Set();
+ for(let i=4;i<=96;i+=4)order.add(i);
+ for(let i=1;i<=36;i+=2)order.add(i);
+ for(let i=2;i<=96;i+=2)order.add(i);
+ for(let i=1;i<=96;i++)order.add(i);
+ const queue=[...order];
+ function next(){if(queue.length)loadFrame(queue.shift(),next)}
+ for(let i=0;i<8;i++)next();
+}
+function layout(){
+ w=scene.clientWidth;h=scene.clientHeight;
+ const mobile=w<768||w<=h;
+ width=mobile?1.55*w:Math.max(w,h*16/9);
+ height=width*9/16;
+ topPx=mobile?.36*h-.448*height:(h-height)/2;
+ left=mobile?w*.5-width*.4:(w-width)/2;
+ scene.style.setProperty('--edge-px',topPx+.448*height+'px');
+ dpr=Math.min(window.devicePixelRatio||1,2);
+ const cw=Math.round(w*dpr),ch=Math.round(h*dpr);
+ if(canvas.width!==cw || canvas.height!==ch){
+   canvas.width=cw;canvas.height=ch;lastDrawnIdx=-1;
+ }
+ seek();
+ sw=strip.getBoundingClientRect().width;lw=big.getBoundingClientRect().width;lefts=cards.map(c=>c.offsetLeft);
+ B=(sw+.45*w)/w*1.1;end=(A+B)*h;track.style.height=h+end+'px';
+
+}
+function draw(y,km){
+ const q=clamp(y/(A*h)),r=clamp((y-A*h)/(B*h)),x=w-r*(sw+.45*w);
+ scene.style.setProperty('--ph',+(q>=.94));pill.disabled=q<.94;
+ speed.textContent=String(Math.round(clamp(km,0,99))).padStart(2,'0')+' KM/H';
+ strip.style.transform='translate3d('+x+'px,0,0)';big.style.transform='translate3d('+(w-r*(lw+w))+'px,0,0)';
+ cards.forEach((c,i)=>c.style.setProperty('--s',100*clamp((.98-(x+lefts[i])/w)/.3,-.4,1.6)+'%'));
+ return q*maxTime;
+}
+// Scrub the first turn once. A gesture takes over at the current frame.
+const introDuration=1650, introEnd=1.48;
+let start=null,offset=0,automatic=true,peak=0,reverseBase=0;
+function intro(ms){
+ const x=clamp(ms/introDuration);
+ return introEnd*x*(1.55-.10*x-.45*x*x);
+}
+function loop(t){
+ let y=scrollY,dt=Math.max(1,t-lastT);vel+=(Math.min(99,Math.abs(y-lastY)*1000/dt/32)-vel)*.18;
+ const q=clamp(y/(A*h)),base=draw(y,vel);
+ if(automatic && (y>0 || matchMedia('(prefers-reduced-motion: reduce)').matches)) automatic=false;
+ if(automatic && ready(0)){
+   if(start===null)start=t;
+   offset=intro(t-start);
+   if(t-start>=introDuration)automatic=false;
+ }
+ // Release the intro offset progressively when scrolling back to the top.
+ if(q>peak){peak=q;reverseBase=offset}
+ if(q<peak){offset=reverseBase*q/peak;peak=q;reverseBase=offset}
+ if(q>=1)offset=reverseBase=0;
+ lastT=t;lastY=y;const target=base+offset*(1-q);cur+=(target-cur)*.2;seek();requestAnimationFrame(loop)
+}
+layout();
+loadFrame(0,preload);
+window.addEventListener('resize',()=>{
+ const newW=scene.clientWidth,newH=scene.clientHeight;
+ if(Math.abs(newW-w)>1 || Math.abs(newH-h)>120)layout();
+});
+document.fonts.ready.then(layout);
+if(!rec)requestAnimationFrame(loop);
+else{
+ document.body.classList.add('rec');
+ const anim=new Animation(new KeyframeEffect(null,[{offset:0},{offset:.04,easing:'cubic-bezier(.4,.05,.55,.95)'},{offset:.96},{offset:1}],{duration:11000,fill:'both'}),document.timeline);
+ const curve=new KeyframeEffect(null,[],{duration:10120,easing:'cubic-bezier(.4,.05,.55,.95)',fill:'both'});
+ const driver=new Animation(curve,document.timeline);
+ function pos(t){anim.currentTime=t*1000;driver.currentTime=clamp(anim.currentTime-440,0,10120);return curve.getComputedTiming().progress*end}
+ window.__recTime=(_,t)=>{const prev=pos(t-1/60),y=pos(t);scrollTo(0,y);cur=draw(y,Math.abs(y-prev)*60/32)+intro(t*1000)*(1-clamp(y/(A*h)));seek();return cur};
+ window.__recTime(canvas,0)
+}
+function menu(title,info){
+ let box=$('dialog div');box.innerHTML='<strong>'+title+'</strong>'+(info?'<p>'+info+'</p>':'');
+ for(let i=-1;i<cards.length;i++){let b=document.createElement('button');b.textContent=i<0?'Our services':data[i][0].replace('<br>',' ');
+ b.onclick=()=>{dialog.close();const r=(w+(i<0?0:lefts[i])-(i<0 && (w<768||w<=h)?0:.08*w))/(sw+.45*w);window.scrollTo({top:(A+B*clamp(r))*h,behavior:'smooth'})};box.append(b)}
+ dialog.showModal()
+}
+$('#menu').onclick=pill.onclick=()=>menu('KV');$('#work').onclick=()=>menu('Work with us','This fictional group does not accept enquiries. Explore a freight service below.');
+$('.follow').onclick=()=>menu('Follow KV','No social accounts are connected to this demo.');
+</script>
+</html>
